@@ -8,19 +8,21 @@
 
 <header class="topbar" id="topo">
   <div class="wrap topbar-in">
-    <a class="brand" href="#topo" aria-label="Game On Adega e Drinkeria">
+    <a class="brand" href="#inicio" aria-label="Game On Adega e Drinkeria, início">
       <span class="brand-main">Game On</span>
       <span class="brand-sub">Adega e Drinkeria</span>
     </a>
-    <nav class="links" aria-label="Contato">
-      <a href="https://www.instagram.com/gameon_adegadrinkeria" target="_blank" rel="noopener">Instagram</a>
-      <a class="btn btn-small" href="https://wa.me/5516996273099" target="_blank" rel="noopener">WhatsApp</a>
+    <nav class="tabs" id="abas" aria-label="Páginas do site">
+      <a href="#inicio" data-tab="inicio"><span class="tab-ico" aria-hidden="true">&#9679;</span>Início</a>
+      <a href="#cardapio" data-tab="cardapio"><span class="tab-ico" aria-hidden="true">&#9776;</span>Cardápio</a>
+      <a href="#contato" data-tab="contato"><span class="tab-ico" aria-hidden="true">&#9742;</span>Contato</a>
     </nav>
+    <a class="btn btn-small zap" href="https://wa.me/5516996273099" target="_blank" rel="noopener">WhatsApp</a>
   </div>
 </header>
 
 <main>
-  <section class="hero">
+  <section class="hero view" data-view="inicio" id="inicio">
     <div class="wrap hero-in">
       <figure class="capa">
         <img src="capa.jpg" width="1094" height="1482" alt="Game On Adega e Drinkeria. O drink que você sempre quis, agora ao seu alcance. Instagram @gameon_adegadrinkeria, telefone +55 16 99627-3099.">
@@ -40,7 +42,7 @@
     </div>
   </section>
 
-  <section class="menu" id="cardapio">
+  <section class="menu view" data-view="cardapio" id="cardapio" hidden>
     <div class="wrap">
       <div class="menu-head">
         <h2>Cardápio</h2>
@@ -58,18 +60,30 @@
       <p id="vazio" class="empty" hidden>Nenhum item encontrado. Tente outro nome ou escolha outra categoria.</p>
     </div>
   </section>
+
+
+<section class="contato view" data-view="contato" id="contato" hidden>
+    <div class="wrap">
+      <h2>Contato</h2>
+      <div class="contato-grid">
+        <a class="contato-card" href="https://wa.me/5516996273099" target="_blank" rel="noopener">
+          <span class="contato-t">WhatsApp</span>
+          <span class="contato-v sel">+55 16 99627-3099</span>
+          <span class="contato-d">Toque para fazer seu pedido.</span>
+        </a>
+        <a class="contato-card" href="https://www.instagram.com/gameon_adegadrinkeria" target="_blank" rel="noopener">
+          <span class="contato-t">Instagram</span>
+          <span class="contato-v">@gameon_adegadrinkeria</span>
+          <span class="contato-d">Veja as novidades da adega.</span>
+        </a>
+      </div>
+      <p class="foot-note">Preços em reais. Itens marcados como em falta estão indisponíveis no momento. Consulte o valor atualizado pelo WhatsApp.</p>
+    </div>
+  </section>
 </main>
 
 <footer class="foot">
-  <div class="wrap foot-in">
-    <div>
-      <p class="foot-brand">Game On <span>Adega e Drinkeria</span></p>
-      <p class="foot-line">@gameon_adegadrinkeria</p>
-      <p class="foot-line sel">+55 16 99627-3099</p>
-    </div>
-    <p class="foot-note">Preços em reais. Itens marcados como em falta estão indisponíveis no momento. Consulte o valor atualizado pelo WhatsApp.</p>
-  </div>
-  <p class="wrap foot-credit">Desenvolvido por <strong>Vinicius</strong></p>
+  <p class="wrap foot-credit">Game On Adega e Drinkeria &nbsp;|&nbsp; Desenvolvido por <strong>Vinicius</strong></p>
 </footer>
 
 <script src="script.js"></script>

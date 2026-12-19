@@ -123,7 +123,7 @@
   var chips = document.getElementById("chips");
   var busca = document.getElementById("busca");
   var vazio = document.getElementById("vazio");
-  var ativa = "todos";
+  var ativa = MENU[0].id;
   var io = ("IntersectionObserver" in window) ? new IntersectionObserver(function (es) {
     es.forEach(function (e) {
       if (e.isIntersecting) { e.target.classList.add("visto"); io.unobserve(e.target); }
@@ -180,7 +180,7 @@
     lista.textContent = "";
     var count = 0, idx = 0;
     MENU.forEach(function (c) {
-      if (ativa !== "todos" && ativa !== c.id) return;
+      if (!q && ativa !== c.id) return;
       var itens = c.itens.filter(function (it) {
         return !q || norm(it.n + " " + (it.d || "") + " " + c.titulo).indexOf(q) !== -1;
       });
@@ -213,23 +213,46 @@
   }
 
   function buildChips() {
-    var all = [{ id: "todos", titulo: "Todos" }].concat(MENU);
-    all.forEach(function (c) {
+    MENU.forEach(function (c) {
       var b = el("button", "chip", c.titulo);
       b.type = "button";
       b.setAttribute("role", "tab");
       b.setAttribute("aria-selected", c.id === ativa ? "true" : "false");
       b.addEventListener("click", function () {
         ativa = c.id;
+        busca.value = "";
         Array.prototype.forEach.call(chips.children, function (x) { x.setAttribute("aria-selected", "false"); });
         b.setAttribute("aria-selected", "true");
         render();
+        var topo = document.querySelector(".menu-head");
+        if (topo) window.scrollTo({ top: topo.getBoundingClientRect().top + window.scrollY - 70, behavior: "smooth" });
       });
       chips.appendChild(b);
     });
   }
 
-  busca.addEventListener("input", render);
+  busca.addEventListener("input", function () {
+    chips.classList.toggle("off", busca.value.trim() !== "");
+    render();
+  });
   buildChips();
   render();
+
+  // abas: início, cardápio e contato (uma página por vez)
+  var views = document.querySelectorAll(".view");
+  var tabs = document.querySelectorAll("#abas a");
+  var nomes = ["inicio", "cardapio", "contato"];
+  function mostrar() {
+    var nome = location.hash.replace("#", "");
+    if (nomes.indexOf(nome) === -1) nome = "inicio";
+    Array.prototype.forEach.call(views, function (v) { v.hidden = v.getAttribute("data-view") !== nome; });
+    Array.prototype.forEach.call(tabs, function (t) {
+      var on = t.getAttribute("data-tab") === nome;
+      if (on) t.setAttribute("aria-current", "page"); else t.removeAttribute("aria-current");
+    });
+    window.scrollTo(0, 0);
+    if (nome === "cardapio") render();
+  }
+  window.addEventListener("hashchange", mostrar);
+  mostrar();
 })();
