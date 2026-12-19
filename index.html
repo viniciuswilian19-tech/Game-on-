@@ -1,0 +1,71 @@
+<title>Game On Adega</title>
+<meta name="claude:search" content="Site de cardápio de uma adega e drinkeria com tema neon roxo. Lista copos de gin e whisky, gourmets, batidas, caipirinhas, doses, garrafas e combos com preços, busca e botão de pedido por WhatsApp. Funciona em computador, tablet e celular.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Audiowide&family=Montserrat:wght@800&family=Bebas+Neue&family=Barlow+Condensed:wght@400;500;600&family=Barlow:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+
+<header class="topbar" id="topo">
+  <div class="wrap topbar-in">
+    <a class="brand" href="#topo" aria-label="Game On Adega e Drinkeria">
+      <span class="brand-main">Game On</span>
+      <span class="brand-sub">Adega e Drinkeria</span>
+    </a>
+    <nav class="links" aria-label="Contato">
+      <a href="https://www.instagram.com/gameon_adegadrinkeria" target="_blank" rel="noopener">Instagram</a>
+      <a class="btn btn-small" href="https://wa.me/5516994386046" target="_blank" rel="noopener">WhatsApp</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap hero-in">
+      <figure class="capa">
+        <img src="capa.jpg" width="1094" height="1482" alt="Game On Adega e Drinkeria. O drink que você sempre quis, agora ao seu alcance. Instagram @gameon_adegadrinkeria, telefone (16) 99627-3099.">
+        <span class="spark s1" aria-hidden="true"></span>
+        <span class="spark s2" aria-hidden="true"></span>
+        <span class="spark s3" aria-hidden="true"></span>
+      </figure>
+      <div class="hero-actions">
+        <a class="btn" href="#cardapio">Ver cardápio</a>
+        <a class="btn btn-ghost" href="https://wa.me/5516994386046" target="_blank" rel="noopener">Pedir pelo WhatsApp</a>
+      </div>
+      <p class="hero-contact">@gameon_adegadrinkeria &nbsp;|&nbsp; <span class="sel">(16) 99627-3099</span></p>
+    </div>
+  </section>
+
+  <section class="menu" id="cardapio">
+    <div class="wrap">
+      <div class="menu-head">
+        <h2>Cardápio</h2>
+        <label class="search" for="busca">
+          <span class="sr">Buscar no cardápio</span>
+          <input id="busca" type="search" placeholder="Buscar drink, ex.: morango" autocomplete="off">
+        </label>
+      </div>
+
+      <div class="chips-wrap">
+        <div class="chips" id="chips" role="tablist" aria-label="Categorias"></div>
+      </div>
+
+      <div id="lista" class="grid" aria-live="polite"></div>
+      <p id="vazio" class="empty" hidden>Nenhum item encontrado. Tente outro nome ou escolha outra categoria.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div>
+      <p class="foot-brand">Game On <span>Adega e Drinkeria</span></p>
+      <p class="foot-line">@gameon_adegadrinkeria</p>
+      <p class="foot-line sel">(16) 99627-3099</p>
+    </div>
+    <p class="foot-note">Preços em reais. Itens marcados como em falta estão indisponíveis no momento. Consulte o valor atualizado pelo WhatsApp.</p>
+  </div>
+  <p class="wrap foot-credit">Desenvolvido por <strong>Vinicius</strong></p>
+</footer>
+
+<script src="script.js"></script>
