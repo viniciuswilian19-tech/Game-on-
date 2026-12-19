@@ -1,5 +1,5 @@
 (function () {
-  var FONE = "5516994386046";
+  var FONE = "5516996273099";
 
   // Preços em reais. "p" = preço único, "p2" = [só garrafa, combo completo].
   var MENU = [
